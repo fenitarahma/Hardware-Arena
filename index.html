@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hardware Arena - TJKT Kelas X</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: rgba(30, 41, 59, 0.82);
+      --panel-solid: #162032;
+      --chip-bg: rgba(15, 23, 42, 0.78);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --input: #3b82f6;
+      --proses: #a855f7;
+      --output: #f97316;
+      --simpan: #10b981;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --grid-dot: rgba(255, 255, 255, 0.06);
+    }
+
+    body.light {
+      --bg: #eef2ff;
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-solid: #ffffff;
+      --chip-bg: rgba(241, 245, 249, 0.96);
+      --text: #0f172a;
+      --muted: #475569;
+      --border-glass: rgba(15, 23, 42, 0.14);
+      --grid-dot: rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+        radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 18px 16px 130px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3000;
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      padding: 12px 18px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 0 auto 0 0;
+      background: linear-gradient(135deg, #38bdf8 10%, #818cf8 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stats { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .chip {
+      background: var(--chip-bg);
+      border: 1px solid var(--border-glass);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .combo-chip {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      border: none;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: 1px solid var(--border-glass);
+      border-radius: 11px;
+      padding: 7px 13px;
+      cursor: pointer;
+      background: var(--chip-bg);
+      color: var(--text);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+    .btn-main {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-sec {
+      background: rgba(148, 163, 184, 0.18);
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      border-radius: 14px;
+    }
+
+    .progress {
+      height: 11px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      padding: 2px;
+    }
+
+    .progress div {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+      transition: width 0.35s ease;
+    }
+
+    .hint { color: var(--muted); font-size: 0.9rem; font-weight: 600; margin: 0 0 12px; text-align: center; }
+
+    #pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      background: var(--panel);
+      border: 2px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      min-height: 92px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 10px 16px;
+      border-radius: 13px;
+      cursor: grab;
+      touch-action: none;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 0 #94a3b8, 0 6px 14px rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card:hover { transform: translateY(-3px) scale(1.03); }
+    .card.dragging { opacity: 0.22; }
+
+    .card.ghost {
+      position: fixed;
+      z-index: 1000;
+      pointer-events: none;
+      cursor: grabbing;
+      transform: scale(1.12) rotate(-3deg);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+      border-color: #3b82f6;
+    }
+
+    .card.shake { animation: shake 0.4s; background: #fee2e2; color: #991b1b; box-shadow: 0 4px 0 #f87171; }
+
+    @keyframes shake {
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    #boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 15px; }
+
+    .box {
+      background: var(--panel);
+      border-radius: 20px;
+      padding: 15px;
+      min-height: 195px;
+      border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+      border-top: 6px solid var(--c);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .box h2 { margin: 0 0 4px; font-size: 1.06rem; font-weight: 800; color: var(--c); }
+    .box small {
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: block;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .box.hover { background: color-mix(in srgb, var(--c) 20%, var(--panel-solid)); border-color: var(--c); transform: translateY(-4px) scale(1.02); }
+    .box .slot { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .box .card {
+      cursor: default;
+      background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 78%, #000));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 3px 8px color-mix(in srgb, var(--c) 35%, transparent);
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      animation: pop 0.3s ease;
+    }
+
+    .box .card:hover { transform: none; }
+
+    @keyframes pop { 0% { transform: scale(0.45); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+    .box.flash-ok { animation: flashOk 0.5s; }
+    .box.flash-bad { animation: flashBad 0.5s; }
+    @keyframes flashOk { 50% { background: rgba(34, 197, 94, 0.28); } }
+    @keyframes flashBad { 50% { background: rgba(239, 68, 68, 0.28); } }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 20, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .overlay.show { display: flex; }
+
+    .modal {
+      background: var(--panel-solid);
+      color: var(--text);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 26px 22px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      animation: pop 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-wide { max-width: 780px; text-align: left; }
+    .modal h2 { margin: 4px 0 8px; font-size: 1.48rem; font-weight: 800; }
+    /* Hiasan Layar Awal */
+    #mainOverlay {
+      background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.22), rgba(5, 9, 20, 0.72) 70%);
+      backdrop-filter: blur(5px);
+    }
+
+    #mainOverlay .modal {
+      max-width: 520px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7), 0 0 40px rgba(59, 130, 246, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #mainOverlay .modal::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--input), var(--proses), var(--output), var(--simpan));
+    }
+
+    .hero-emblem {
+      font-size: 3.2rem;
+      line-height: 1;
+      margin: 4px 0 8px;
+      display: inline-block;
+      filter: drop-shadow(0 8px 16px rgba(59, 130, 246, 0.45));
+      animation: floatHero 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .cat-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 14px 0 12px;
+    }
+
+    .cat-pill {
+      background: var(--chip-bg);
+      border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+      border-bottom: 3px solid var(--c);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .level-card-box {
+      background: var(--chip-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .level-card-box .lvl-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .big {
+      font-size: 3.3rem;
+      font-weight: 800;
+      margin: 6px 0;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stars { font-size: 2rem; letter-spacing: 5px; }
+    .detail { color: var(--muted); margin: 12px 0 20px; line-height: 1.6; font-size: 0.94rem; }
+    .detail b { color: var(--text); }
+    .big:empty, .stars:empty { display: none; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .materi-header { text-align: center; margin-bottom: 14px; }
+    .badge-mapel {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .materi-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+    .materi-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .tab-btn {
+      background: var(--chip-bg);
+      color: var(--muted);
+      border: 1px solid var(--border-glass);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #ffffff; border-color: transparent; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: pop 0.25s ease; }
+
+    .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .materi-item { background: var(--chip-bg); border-left: 5px solid var(--c); padding: 12px 14px; border-radius: 12px; }
+    .materi-item b { color: var(--c); display: block; margin-bottom: 4px; font-size: 0.96rem; }
+    .materi-item p { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+
+    .info-callout { background: var(--chip-bg); border-left: 4px solid #3b82f6; padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; }
+    .info-callout b { display: block; margin-bottom: 4px; font-size: 0.96rem; }
+    .info-callout p { margin: 0; font-size: 0.88rem; line-height: 1.55; color: var(--muted); }
+
+    .ipos-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; }
+    .ipos-step { flex: 1 1 115px; background: var(--chip-bg); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); border-top: 4px solid var(--c); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .ipos-step b { display: block; color: var(--c); font-size: 0.88rem; margin-bottom: 3px; }
+    .ipos-step span { font-size: 0.78rem; color: var(--muted); }
+    .ipos-arrow { font-weight: 800; color: var(--muted); }
+
+    .compare-list { display: flex; flex-direction: column; gap: 10px; }
+    .compare-card { background: var(--chip-bg); border: 1px solid var(--border-glass); border-radius: 12px; padding: 11px 14px; }
+    .compare-card b { display: block; font-size: 0.92rem; margin-bottom: 4px; color: var(--text); }
+    .compare-card p { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+
+    .tujuan-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+    .tujuan-list li { margin-bottom: 6px; }
+
+    #infoBar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      z-index: 1500;
+      width: min(92%, 640px);
+      padding: 13px 16px;
+      background: var(--panel-solid);
+      color: var(--text);
+      border: 1px solid var(--border-glass);
+      border-left: 6px solid #3b82f6;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      line-height: 1.45;
+      transform: translateX(-50%) translateY(160%);
+      transition: transform 0.28s ease;
+    }
+
+    #infoBar.show { transform: translateX(-50%) translateY(0); }
+    #infoBar b { display: block; font-size: 0.98rem; margin-bottom: 2px; }
+    #infoBar span { color: var(--muted); font-size: 0.88rem; }
+    #infoBar.ok { border-left-color: var(--ok); }
+    #infoBar.bad { border-left-color: var(--bad); }
+
+    .chip.warn { background: rgba(127, 29, 29, 0.9); border-color: #ef4444; color: #fecaca; animation: blink 0.8s infinite; }
+    @keyframes blink { 50% { opacity: 0.55; } }
+    .chip.hit { animation: shake 0.4s; }
+
+    @media (max-width: 640px) {
+      body { padding: 10px 10px 130px; }
+      header { padding: 12px; border-radius: 16px; justify-content: center; text-align: center; }
+      h1 { font-size: 1.22rem; margin-right: 0; width: 100%; }
+      .stats { justify-content: center; gap: 5px; }
+      .chip { padding: 5px 9px; font-size: 0.76rem; }
+      button { padding: 6px 10px; font-size: 0.78rem; }
+      #pool { padding: 12px 8px; gap: 7px; border-radius: 16px; }
+      .card { padding: 8px 12px; font-size: 0.84rem; border-radius: 11px; }
+      #boxes { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .box { padding: 11px 9px; min-height: 150px; border-radius: 15px; }
+      .box h2 { font-size: 0.92rem; }
+      .box small { font-size: 0.74rem; margin-bottom: 8px; padding-bottom: 6px; }
+      .box .card { padding: 6px 9px; font-size: 0.76rem; }
+      .ipos-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="wrap">
+    <header>
+      <h1>🖥️ Hardware Arena</h1>
+      <div class="stats">
+        <span class="chip" id="lvlChip">🎮 Level 1/3</span>
+        <span class="chip" id="livesChip">❤️❤️❤️❤️❤️</span>
+        <span class="chip" id="scoreChip">⭐ Skor: 0</span>
+        <span class="chip combo-chip" id="comboChip" style="display:none;">🔥 2x Combo!</span>
+        <span class="chip" id="countChip">✅ 0/8</span>
+        <span class="chip" id="timeChip">⏱️ 0 dtk</span>
+        <button id="btnMateri">📖 Materi</button>
+        <button id="btnTheme">☀️</button>
+        <button id="btnSound">🔊 Suara: ON</button>
+        <button id="btnRestart">🔄 Ulang</button>
+      </div>
+    </header>
+
+    <div class="progress"><div id="progBar"></div></div>
+    <p class="hint">Geser (drag & drop) kartu perangkat ke kotak kategori yang tepat!</p>
+
+    <div id="pool"></div>
+
+    <div id="boxes">
+      <div class="box" data-cat="input" style="--c:var(--input)">
+        <h2>📥 Perangkat Input</h2>
+        <small>Memasukkan data/perintah ke komputer</small>
+        <div class="slot"></div>
+      </div>
+      <div class="box" data-cat="proses" style="--c:var(--proses)">
+        <h2>⚙️ Perangkat Proses</h2>
+        <small>Mengolah data & instruksi sistem</small>
+        <div class="slot"></div>
+      </div>
+      <div class="box" data-cat="output" style="--c:var(--output)">
+        <h2>📤 Perangkat Output</h2>
+        <small>Menampilkan hasil pemrosesan data</small>
+        <div class="slot"></div>
+      </div>
+      <div class="box" data-cat="simpan" style="--c:var(--simpan)">
+        <h2>💾 Perangkat Penyimpanan</h2>
+        <small>Menyimpan data lokal maupun awan</small>
+        <div class="slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoBar">
+    <b id="infoTitle">Judul</b>
+    <span id="infoDesc">Penjelasan perangkat</span>
+  </div>
+
+<!-- Modal Mulai & Evaluasi Level -->
+  <div class="overlay show" id="mainOverlay">
+    <div class="modal">
+      <div class="hero-emblem" id="modalEmblem">🖥️</div><br>
+      <span class="badge-mapel">SMK Kelas X • Dasar-Dasar TJKT (Fase E)</span>
+      <h2 id="modalTitle">Hardware Arena</h2>
+      <div class="big" id="modalBig"></div>
+      <div class="stars" id="modalStars"></div>
+      <div class="detail" id="modalDetail">
+        Uji pemahamanmu mengenai <b>Arsitektur Perangkat Keras Komputer (Hardware)</b> dalam <b>3 level</b> tantangan interaktif!
+        <div class="cat-preview">
+          <div class="cat-pill" style="--c:var(--input)">📥 Input</div>
+          <div class="cat-pill" style="--c:var(--proses)">⚙️ Proses</div>
+          <div class="cat-pill" style="--c:var(--output)">📤 Output</div>
+          <div class="cat-pill" style="--c:var(--simpan)">💾 Penyimpanan</div>
+        </div>
+        <div class="level-card-box">
+          <span class="lvl-tag">🎯 Level 1 - Pemula</span><br>
+          <span>8 kartu hardware dasar • ❤️ 5 nyawa • ⏱️ Tanpa batas waktu</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-sec" id="modalMateriBtn">📖 Pelajari Materi</button>
+        <button class="btn-main" id="modalActionBtn">▶ Mulai Main</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Modul Materi Pembelajaran TJKT -->
+  <div class="overlay" id="materiOverlay">
+    <div class="modal modal-wide">
+      <div class="materi-header">
+        <span class="badge-mapel">📘 Kurikulum Merdeka Fase E • Dasar-Dasar TJKT (Kelas X SMK)</span>
+        <h2>Modul Materi: Arsitektur Perangkat Keras</h2>
+        <p class="materi-sub">Pelajari struktur hardware, spesifikasi teknis, dan konektor sebelum bermain.</p>
+      </div>
+
+      <div class="materi-tabs">
+        <button class="tab-btn active" data-tab="tab-konsep">1. Siklus IPOS</button>
+        <button class="tab-btn" data-tab="tab-kategori">2. Empat Kategori</button>
+        <button class="tab-btn" data-tab="tab-spek">3. Spek & Hybrid</button>
+        <button class="tab-btn" data-tab="tab-port">4. Port & Konektor</button>
+        <button class="tab-btn" data-tab="tab-tujuan">5. Capaian Pembelajaran</button>
+      </div>
+
+      <div class="tab-content active" id="tab-konsep">
+        <div class="info-callout">
+          <b>Arsitektur Sistem Komputer (Siklus IPOS)</b>
+          <p>Sistem komputer bekerja mengintegrasikan <i>Hardware</i>, <i>Software</i>, dan <i>Brainware</i> mengikuti siklus <b>Input ➔ Proses ➔ Output ➔ Penyimpanan</b>.</p>
+        </div>
+        <div class="ipos-flow">
+          <div class="ipos-step" style="--c:var(--input)"><b>1. INPUT</b><span>Data masuk ke sistem</span></div>
+          <div class="ipos-arrow">➔</div>
+          <div class="ipos-step" style="--c:var(--proses)"><b>2. PROSES</b><span>Eksekusi di CPU</span></div>
+          <div class="ipos-arrow">➔</div>
+          <div class="ipos-step" style="--c:var(--output)"><b>3. OUTPUT</b><span>Hasil ditampilkan</span></div>
+          <div class="ipos-arrow">➔</div>
+          <div class="ipos-step" style="--c:var(--simpan)"><b>4. PENYIMPANAN</b><span>Data disimpan</span></div>
+        </div>
+        <div class="info-callout" style="border-left-color: var(--proses); margin-top: 12px;">
+          <b>3 Komponen Inti di Dalam Prosesor (CPU)</b>
+          <p>• <b>Control Unit (CU):</b> Mengatur lalu lintas instruksi di dalam komputer.<br>
+             • <b>ALU (Arithmetic Logic Unit):</b> Melakukan operasi perhitungan matematika dan logika.<br>
+             • <b>Register:</b> Memori internal super cepat di dalam CPU untuk menampung instruksi sesaat.</p>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-kategori">
+        <div class="materi-grid">
+          <div class="materi-item" style="--c:var(--input)">
+            <b>📥 1. Perangkat Input</b>
+            <p>Menerjemahkan perintah fisik pengguna menjadi sinyal digital.<br><b>Contoh:</b> Touchpad, Scanner, Pen Tablet, Light Pen, Keyboard, Mouse, Mikrofon, Barcode Reader.</p>
+          </div>
+          <div class="materi-item" style="--c:var(--proses)">
+            <b>⚙️ 2. Perangkat Proses</b>
+            <p>Komponen inti yang mengolah data, grafis, audio, dan jaringan.<br><b>Contoh:</b> Intel Core i5 (CPU), Control Unit, RAM, Chipset, Motherboard, VGA/GPU, NIC.</p>
+          </div>
+          <div class="materi-item" style="--c:var(--output)">
+            <b>📤 3. Perangkat Output</b>
+            <p>Menampilkan hasil pemrosesan dalam bentuk visual, cetakan, maupun suara.<br><b>Contoh:</b> Monitor LED, Soundbar, Printer Dot Matrix, Proyektor, Headphone, Plotter.</p>
+          </div>
+          <div class="materi-item" style="--c:var(--simpan)">
+            <b>💾 4. Perangkat Penyimpanan</b>
+            <p>Menyimpan data dan sistem operasi secara permanen maupun awan.<br><b>Contoh:</b> Hard Disk Eksternal, SSD NVMe, Flashdisk, MicroSD, Cloud Storage, NAS.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-spek">
+        <div class="compare-list">
+          <div class="compare-card">
+            <b>⚡ RAM (Sementara) vs HDD/SSD (Permanen)</b>
+            <p><b>RAM (DDR4/DDR5)</b> bersifat <i>volatile</i> (hilang saat listrik mati) dan mendampingi CPU mengolah program (<b>Proses</b>). <b>HDD & SSD NVMe</b> bersifat <i>non-volatile</i> untuk menyimpan berkas secara permanen (<b>Penyimpanan</b>).</p>
+          </div>
+          <div class="compare-card">
+            <b>🔄 Perangkat Hybrid / I/O Ganda</b>
+            <p><b>Touchscreen</b> (layar sentuh), <b>Headset</b> (speaker + mikrofon), dan <b>NIC / Modem</b> bekerja dua arah sekaligus sebagai Input dan Output.</p>
+          </div>
+          <div class="compare-card">
+            <b>🖨️ Jenis Printer</b>
+            <p><b>Printer Dot Matrix</b> memakai pita karbon dan jarum ketuk (untuk cetak struk/rangkap), sedangkan <b>Inkjet & Laserjet</b> memakai tinta cair atau toner.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-port">
+        <div class="materi-grid">
+          <div class="materi-item" style="--c:var(--input)">
+            <b>🔌 USB Type-A / Type-C</b>
+           <p>Jalur standar untuk perangkat input (Keyboard, Mouse, Scanner), output (Printer), dan penyimpanan eksternal (Flashdisk, HDD).</p>
+          </div>
+          <div class="materi-item" style="--c:var(--output)">
+            <b>🖥️ HDMI, DisplayPort, VGA & Audio Jack</b>
+            <p><b>HDMI/DP</b> mengirim sinyal video+audio digital ke Monitor LED/Proyektor. <b>VGA</b> sinyal video analog. <b>Jack 3.5mm</b> untuk Soundbar/Headphone.</p>
+          </div>
+          <div class="materi-item" style="--c:var(--simpan)">
+            <b>💽 SATA & Slot M.2 NVMe</b>
+            <p><b>SATA</b> menghubungkan HDD/SSD 2.5" ke motherboard, sedangkan <b>Slot M.2</b> digunakan untuk SSD NVMe berkecepatan tinggi.</p>
+          </div>
+          <div class="materi-item" style="--c:var(--proses)">
+            <b>🌐 Port Ethernet (RJ-45)</b>
+            <p>Terpasang pada kartu jaringan (NIC) untuk menghubungkan kabel UTP pada jaringan lokal (LAN) dan internet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-tujuan">
+        <div class="info-callout">
+          <b>🎯 Identitas & Capaian Pembelajaran (Kurikulum Merdeka)</b>
+          <p><b>Mapel:</b> Dasar-Dasar TJKT • <b>Jenjang:</b> SMK Kelas X (Fase E)</p>
+        </div>
+        <ul class="tujuan-list">
+          <li><b>TP 1:</b> Membedakan jenis perangkat keras komputer berdasarkan spesifikasi teknis dan antarmukanya.</li>
+          <li><b>TP 2:</b> Menganalisis peranan komponen hardware (CU, ALU, Register) dalam siklus pengolahan data IPOS.</li>
+          <li><b>TP 3:</b> Mengelompokkan komponen periferal dan internal ke kategori Input, Proses, Output, dan Penyimpanan.</li>
+          <li><b>TP 4:</b> Melatih ketelitian dan bernalar kritis melalui umpan balik langsung di dalam game.</li>
+        </ul>
+      </div>
+
+      <button class="btn-main" id="closeMateriBtn" style="margin-top:16px; width:100%;">✅ Masuk Area Permainan!</button>
+    </div>
+  </div>
+
+  <script>
+    const LEVELS = [
+      {
+        level: 1, title: "Level 1 - Pemula",
+        desc: "8 kartu perangkat keras dasar, 5 nyawa, tanpa batas waktu.",
+        lives: 5, timeLimit: 0,
+        cards: [
+          { name: "👆 Touchpad", cat: "input", info: "Touchpad mendeteksi sentuhan jari sebagai pengganti mouse pada laptop." },
+          { name: "📄 Scanner", cat: "input", info: "Scanner memindai dokumen fisik menjadi berkas digital di komputer." },
+          { name: "⚡ RAM", cat: "proses", info: "RAM menyimpan data program yang sedang dijalankan CPU secara sementara." },
+          { name: "🧠 Intel Core i5", cat: "proses", info: "Intel Core i5 adalah prosesor (CPU) yang mengeksekusi perhitungan dan perintah sistem." },
+          { name: "🖥️ Monitor LED", cat: "output", info: "Monitor LED menampilkan hasil pengolahan data secara visual ke layar." },
+          { name: "🔊 Soundbar", cat: "output", info: "Soundbar menghasilkan keluaran suara dari sinyal audio komputer." },
+          { name: "🔌 Flashdisk", cat: "simpan", info: "Flashdisk menyimpan data secara permanen dalam media portabel USB." },
+          { name: "📱 MicroSD", cat: "simpan", info: "MicroSD adalah kartu memori flash ringkas untuk penyimpanan data." }
+        ]
+      },
+      {
+        level: 2, title: "Level 2 - Menengah",
+        desc: "10 kartu perangkat periferal & arsitektur, 4 nyawa, batas waktu 90 detik!",
+        lives: 4, timeLimit: 90,
+        cards: [
+          { name: "🎨 Pen Tablet", cat: "input", info: "Pen Tablet menerjemahkan goresan pena digital menjadi input gambar." },
+          { name: "🖊️ Light Pen", cat: "input", info: "Light Pen adalah perangkat penunjuk optik untuk menggambar langsung di layar." },
+          { name: "🎙️ Mikrofon", cat: "input", info: "Mikrofon mengubah gelombang suara menjadi sinyal audio digital." },
+          { name: "🧩 Chipset", cat: "proses", info: "Chipset mengatur aliran data antara prosesor, RAM, dan periferal." },
+          { name: "🎛️ Control Unit", cat: "proses", info: "Control Unit (CU) adalah bagian CPU yang mengendalikan urutan instruksi." },
+          { name: "🖨️ Printer Dot Matrix", cat: "output", info: "Printer Dot Matrix mencetak dokumen menggunakan pita karbon ke kertas." },
+          { name: "📽️ Proyektor", cat: "output", info: "Proyektor memancarkan tampilan visual layar komputer ke bidang lebar." },
+          { name: "🎧 Headphone", cat: "output", info: "Headphone mengeluarkan sinyal suara secara personal ke telinga pengguna." },
+          { name: "💽 Hard Disk Eksternal", cat: "simpan", info: "Hard Disk Eksternal menyimpan data cadangan berkapasitas besar di luar PC." },
+          { name: "☁️ Cloud Storage", cat: "simpan", info: "Cloud Storage menyimpan data pada server penyimpanan berbasis awan." }
+        ]
+      },
+      {
+        level: 3, title: "Level 3 - Mahir (TJKT)",
+        desc: "12 kartu komponen lengkap TJKT, 3 nyawa, batas waktu 75 detik!",
+        lives: 3, timeLimit: 75,
+        cards: [
+          { name: "🏷️ Barcode Reader", cat: "input", info: "Barcode Reader memindai kode batang dan mengirim datanya ke komputer." },
+          { name: "📷 Webcam", cat: "input", info: "Webcam menangkap citra video langsung sebagai input visual." },
+          { name: "⌨️ Keyboard", cat: "input", info: "Keyboard memasukkan karakter huruf, angka, dan tombol perintah." },
+          { name: "🎮 VGA / GPU Card", cat: "proses", info: "GPU memproses rendering grafis kompleks sebelum tampil di monitor." },
+          { name: "🌐 Network Card (NIC)", cat: "proses", info: "NIC memproses paket data jaringan agar komputer terhubung ke LAN/WAN." },
+          { name: "🎵 Sound Card", cat: "proses", info: "Sound Card memproses konversi data audio digital dan analog." },
+          { name: "🖥️ Monitor", cat: "output", info: "Monitor menampilkan antarmuka sistem operasi dan hasil aplikasi." },
+          { name: "📐 Plotter", cat: "output", info: "Plotter mencetak gambar teknik dan spanduk berukuran besar." },
+          { name: "🥽 VR Headset", cat: "output", info: "VR Headset menampilkan simulasi visual 3D secara imersif." },
+          { name: "🚀 SSD NVMe", cat: "simpan", info: "SSD NVMe menyimpan data secara permanen dengan kecepatan tinggi." },
+          { name: "💿 CD/DVD-ROM", cat: "simpan", info: "Media penyimpanan cakram optik yang dibaca sinar laser." },
+          { name: "🗄️ NAS Storage", cat: "simpan", info: "NAS adalah perangkat penyimpanan terpusat dalam jaringan lokal." }
+        ]
+      }
+    ];
+
+    let curLvlIdx = 0, score = 0, lives = 5, combo = 0;
+    let solvedCount = 0, wrongCount = 0, totalCards = 0;
+    let timer = null, elapsed = 0, timeLeft = 0;
+    let soundOn = true, infoTimeout = null, modalMode = "start";
+
+    const poolEl = document.getElementById("pool");
+    const boxes = document.querySelectorAll(".box");
+    const lvlChip = document.getElementById("lvlChip");
+    const livesChip = document.getElementById("livesChip");
+    const scoreChip = document.getElementById("scoreChip");
+    const comboChip = document.getElementById("comboChip");
+    const countChip = document.getElementById("countChip");
+    const timeChip = document.getElementById("timeChip");
+    const progBar = document.getElementById("progBar");
+    const infoBar = document.getElementById("infoBar");
+    const infoTitle = document.getElementById("infoTitle");
+    const infoDesc = document.getElementById("infoDesc");
+
+    const mainOverlay = document.getElementById("mainOverlay");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBig = document.getElementById("modalBig");
+    const modalStars = document.getElementById("modalStars");
+    const modalDetail = document.getElementById("modalDetail");
+    const modalActionBtn = document.getElementById("modalActionBtn");
+    const modalMateriBtn = document.getElementById("modalMateriBtn");
+    const materiOverlay = document.getElementById("materiOverlay");
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!window._actx) window._actx = new AudioContext();
+        const ctx = window._actx;
+        if (ctx.state === "suspended") ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (type === "ok") {
+         osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(130, now + 0.22);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, now + i * 0.1);
+            g.gain.setValueAtTime(0.16, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.35);
+            o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.35);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#3b82f6", "#a855f7", "#f97316", "#10b981", "#facc15", "#ec4899"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6, h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 4 + 3, vx: Math.random() * 4 - 2, rot: Math.random() * 360
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy; p.x += p.vx; p.rot += 5;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        frame++;
+        if (frame < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    function showInfo(title, desc, status = "") {
+      infoTitle.textContent = title;
+      infoDesc.textContent = desc;
+      infoBar.className = "show " + status;
+      clearTimeout(infoTimeout);
+      infoTimeout = setTimeout(() => infoBar.classList.remove("show"), 4200);
+    }
+
+    function updateHUD() {
+      const lvlData = LEVELS[curLvlIdx];
+      lvlChip.textContent = `🎮 Level ${lvlData.level}/${LEVELS.length}`;
+      livesChip.textContent = "❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, lvlData.lives - lives));
+      livesChip.classList.toggle("warn", lives === 1);
+      scoreChip.textContent = `⭐ Skor: ${score}`;
+      countChip.textContent = `✅ ${solvedCount}/${totalCards}`;
+      progBar.style.width = `${(solvedCount / totalCards) * 100}%`;
+
+      if (combo >= 2) {
+        comboChip.style.display = "inline-flex";
+        comboChip.textContent = `🔥 ${combo}x Combo!`;
+      } else {
+        comboChip.style.display = "none";
+      }
+
+      if (lvlData.timeLimit > 0) {
+        timeChip.textContent = `⏳ ${timeLeft} dtk`;
+        timeChip.classList.toggle("warn", timeLeft <= 10);
+      } else {
+        timeChip.textContent = `⏱️ ${elapsed} dtk`;
+        timeChip.classList.remove("warn");
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      const lvlData = LEVELS[curLvlIdx];
+      elapsed = 0;
+      timeLeft = lvlData.timeLimit;
+      updateHUD();
+      timer = setInterval(() => {
+        if (lvlData.timeLimit > 0) {
+          timeLeft--; updateHUD();
+          if (timeLeft <= 0) { clearInterval(timer); gameOver("Waktu Habis! ⏰"); }
+        } else {
+          elapsed++; updateHUD();
+        }
+      }, 1000);
+    }
+
+    function loadLevel(idx) {
+      curLvlIdx = idx;
+      const lvlData = LEVELS[curLvlIdx];
+      lives = lvlData.lives; combo = 0; solvedCount = 0; wrongCount = 0;
+      totalCards = lvlData.cards.length;
+      poolEl.innerHTML = "";
+      boxes.forEach(b => b.querySelector(".slot").innerHTML = "");
+      infoBar.classList.remove("show");
+
+      shuffle(lvlData.cards).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = item.name;
+        card.dataset.cat = item.cat;
+        card.dataset.info = item.info;
+        enableDrag(card);
+        poolEl.appendChild(card);
+      });
+      updateHUD();
+      startTimer();
+    }
+
+    function enableDrag(card) {
+      let ghost = null, offsetX = 0, offsetY = 0;
+      card.addEventListener("pointerdown", e => {
+        if (card.parentElement.classList.contains("slot")) return;
+        e.preventDefault();
+        const rect = card.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+
+        ghost = card.cloneNode(true);
+        ghost.classList.add("ghost");
+        ghost.style.width = rect.width + "px";
+        ghost.style.left = rect.left + "px";
+        ghost.style.top = rect.top + "px";
+        document.body.appendChild(ghost);
+        card.classList.add("dragging");
+
+        const onMove = ev => {
+          ghost.style.left = (ev.clientX - offsetX) + "px";
+          ghost.style.top = (ev.clientY - offsetY) + "px";
+          boxes.forEach(box => {
+            const bRect = box.getBoundingClientRect();
+            const isOver = ev.clientX >= bRect.left && ev.clientX <= bRect.right &&
+                           ev.clientY >= bRect.top && ev.clientY <= bRect.bottom;
+            box.classList.toggle("hover", isOver);
+          });
+        };
+
+        const onUp = ev => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          card.classList.remove("dragging");
+          if (ghost) ghost.remove();
+
+          let targetBox = null;
+          boxes.forEach(box => {
+            box.classList.remove("hover");
+            const bRect = box.getBoundingClientRect();
+            if (ev.clientX >= bRect.left && ev.clientX <= bRect.right &&
+                ev.clientY >= bRect.top && ev.clientY <= bRect.bottom) {
+              targetBox = box;
+            }
+          });
+          if (targetBox) checkDrop(card, targetBox);
+        };
+
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+      });
+    }
+
+    function checkDrop(card, box) {
+      if (card.dataset.cat === box.dataset.cat) {
+        playTone("ok");
+        combo++;
+        const bonus = combo >= 2 ? combo * 2 : 0;
+        score += 10 + bonus;
+        solvedCount++;
+
+        box.classList.remove("flash-ok"); void box.offsetWidth; box.classList.add("flash-ok");
+        const placedCard = document.createElement("div");
+        placedCard.className = "card";
+        placedCard.textContent = card.textContent;
+        box.querySelector(".slot").appendChild(placedCard);
+        card.remove();
+
+        const bonusText = bonus > 0 ? ` (+${bonus} Bonus Combo!)` : "";
+        showInfo(`✅ Tepat! ${placedCard.textContent}${bonusText}`, card.dataset.info, "ok");
+        updateHUD();
+
+        if (solvedCount === totalCards) {
+          clearInterval(timer);
+          setTimeout(levelComplete, 550);
+        }
+      } else {
+        playTone("bad");
+        combo = 0; wrongCount++;
+        score = Math.max(0, score - 5);
+        lives--;
+
+        box.classList.remove("flash-bad"); void box.offsetWidth; box.classList.add("flash-bad");
+        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+        livesChip.classList.remove("hit"); void livesChip.offsetWidth; livesChip.classList.add("hit");
+
+        showInfo("❌ Kurang Tepat!", `Petunjuk: ${card.dataset.info}`, "bad");
+        updateHUD();
+
+        if (lives <= 0) {
+          clearInterval(timer);
+          setTimeout(() => gameOver("Nyawa Habis! 💔"), 500);
+        }
+      }
+    }
+
+    function levelComplete() {
+      playTone("win");
+      triggerConfetti();
+      const lvlData = LEVELS[curLvlIdx];
+      const accuracy = Math.round((solvedCount / (solvedCount + wrongCount)) * 100);
+      const starsCount = accuracy >= 90 ? 3 : accuracy >= 70 ? 2 : 1;
+      const starsStr = "⭐".repeat(starsCount) + "☆".repeat(3 - starsCount);
+
+      if (curLvlIdx < LEVELS.length - 1) {
+        const nextLvl = LEVELS[curLvlIdx + 1];
+        modalMode = "next";
+        modalTitle.textContent = `🎉 ${lvlData.title} Selesai!`;
+        modalBig.textContent = score;
+        modalStars.textContent = starsStr;
+        modalDetail.innerHTML = `Akurasi: <b>${accuracy}%</b> (Benar: ${solvedCount}, Salah: ${wrongCount})<br><br><b>Tantangan Berikutnya: ${nextLvl.title}</b><br>${nextLvl.desc}`;
+        modalActionBtn.textContent = `▶ Lanjut ke Level ${nextLvl.level}`;
+      } else {
+        modalMode = "win";
+        modalTitle.textContent = "🏆 Luar Biasa! Semua Level Tamat!";
+        modalBig.textContent = score;
+        modalStars.textContent = "⭐⭐⭐";
+        modalDetail.innerHTML = `Akurasi Level Akhir: <b>${accuracy}%</b><br>Kamu telah menguasai klasifikasi Arsitektur Perangkat Keras Komputer dengan skor total <b>${score}</b>!`;
+        modalActionBtn.textContent = "🔄 Main Lagi dari Level 1";
+      }
+      mainOverlay.classList.add("show");
+    }
+
+    function gameOver(reason) {
+      playTone("bad");
+      modalMode = "retry";
+      modalTitle.textContent = `😢 ${reason}`;
+      modalBig.textContent = score;
+      modalStars.textContent = "";
+      modalDetail.innerHTML = `Jangan menyerah! Pelajari kembali fungsi tiap komponen pada tombol <b>📖 Materi</b>, lalu coba lagi dari Level 1.`;
+      modalActionBtn.textContent = "🔄 Ulang dari Level 1";
+      mainOverlay.classList.add("show");
+    }
+
+    modalActionBtn.addEventListener("click", () => {
+      mainOverlay.classList.remove("show");
+      if (modalMode === "start" || modalMode === "retry" || modalMode === "win") {
+        score = 0; loadLevel(0);
+      } else if (modalMode === "next") {
+        loadLevel(curLvlIdx + 1);
+      }
+    });
+
+    document.getElementById("btnRestart").addEventListener("click", () => { score = 0; loadLevel(0); });
+
+    const btnSound = document.getElementById("btnSound");
+    btnSound.addEventListener("click", () => {
+      soundOn = !soundOn;
+      btnSound.textContent = soundOn ? "🔊 Suara: ON" : "🔇 Suara: OFF";
+    });
+
+    const btnTheme = document.getElementById("btnTheme");
+    btnTheme.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      btnTheme.textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
+    });
+
+    document.getElementById("btnMateri").addEventListener("click", () => materiOverlay.classList.add("show"));
+    modalMateriBtn.addEventListener("click", () => materiOverlay.classList.add("show"));
+    document.getElementById("closeMateriBtn").addEventListener("click", () => materiOverlay.classList.remove("show"));
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabContents.forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
