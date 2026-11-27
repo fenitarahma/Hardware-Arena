@@ -79,13 +79,56 @@
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
     }
 
-    h1 {
-      font-size: 1.32rem;
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.35rem;
       font-weight: 800;
       margin: 0 auto 0 0;
-      background: linear-gradient(135deg, #38bdf8 10%, #818cf8 90%);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #f3e8ff;
+    }.brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 auto 0 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #f3e8ff;
     }
 
     .stats { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
@@ -473,7 +516,7 @@
     @media (max-width: 640px) {
       body { padding: 10px 10px 130px; }
       header { padding: 12px; border-radius: 16px; justify-content: center; text-align: center; }
-      h1 { font-size: 1.22rem; margin-right: 0; width: 100%; }
+     .brand-title { font-size: 1.2rem; margin-right: 0; width: 100%; justify-content: center; flex-wrap: wrap; }
       .stats { justify-content: center; gap: 5px; }
       .chip { padding: 5px 9px; font-size: 0.76rem; }
       button { padding: 6px 10px; font-size: 0.78rem; }
@@ -492,8 +535,12 @@
   <canvas id="confettiCanvas"></canvas>
 
   <div class="wrap">
-    <header>
-      <h1>🖥️ Hardware Arena</h1>
+   <header>
+      <h1 class="brand-title">
+        <span>🖥️</span>
+        <span class="brand-text">Hardware Arena</span>
+        <span class="brand-tag">KELOMPOK 5</span>
+      </h1>
       <div class="stats">
         <span class="chip" id="lvlChip">🎮 Level 1/3</span>
         <span class="chip" id="livesChip">❤️❤️❤️❤️❤️</span>
