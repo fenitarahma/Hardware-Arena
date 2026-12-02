@@ -104,31 +104,17 @@
       background: rgba(168, 85, 247, 0.2);
       border: 1px solid rgba(192, 132, 252, 0.5);
       color: #f3e8ff;
-    }.brand-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin: 0 auto 0 0;
-      letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
     }
 
-    .brand-text {
-      background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-tag:hover {
+      transform: scale(1.05);
+      background: rgba(168, 85, 247, 0.35);
     }
 
-    .brand-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(168, 85, 247, 0.2);
-      border: 1px solid rgba(192, 132, 252, 0.5);
-      color: #f3e8ff;
+    body.light .brand-tag {
+      color: #6b21a8;
     }
 
     .stats { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
@@ -161,7 +147,7 @@
       cursor: pointer;
       background: var(--chip-bg);
       color: var(--text);
-      transition: transform 0.15s, filter 0.15s;
+      transition: transform 0.15s, filter 0.15s, border-color 0.15s;
     }
 
     button:hover { transform: translateY(-2px); filter: brightness(1.12); }
@@ -170,17 +156,22 @@
       background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
       color: #fff;
       border: none;
-      padding: 12px 24px;
+      padding: 13px 26px;
       font-size: 1rem;
       border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
     }
 
     .btn-sec {
-      background: rgba(148, 163, 184, 0.18);
-      padding: 12px 18px;
-      font-size: 0.95rem;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid var(--border-glass);
+      padding: 12px 16px;
+      font-size: 0.88rem;
       border-radius: 14px;
+    }
+
+    .btn-sec:hover {
+      border-color: rgba(96, 165, 250, 0.5);
     }
 
     .progress {
@@ -319,31 +310,37 @@
       background: var(--panel-solid);
       color: var(--text);
       border: 1px solid var(--border-glass);
-      border-radius: 24px;
-      padding: 26px 22px;
-      max-width: 460px;
+      border-radius: 26px;
+      padding: 26px 24px 28px;
+      max-width: 480px;
       width: 100%;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       animation: pop 0.3s ease;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
     .modal-wide { max-width: 780px; text-align: left; }
-    .modal h2 { margin: 4px 0 8px; font-size: 1.48rem; font-weight: 800; }
-    /* Hiasan Layar Awal */
+    .modal h2 { margin: 6px 0 8px; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+
+    /* Desain Cover Layar Awal */
     #mainOverlay {
-      background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.22), rgba(5, 9, 20, 0.72) 70%);
-      backdrop-filter: blur(5px);
+      background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.24), rgba(5, 9, 20, 0.78) 70%);
+      backdrop-filter: blur(6px);
     }
 
     #mainOverlay .modal {
-      max-width: 520px;
+      max-width: 490px;
+      background: linear-gradient(165deg, rgba(22, 32, 50, 0.97) 0%, rgba(13, 20, 36, 0.99) 100%);
       border: 1px solid rgba(96, 165, 250, 0.35);
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7), 0 0 40px rgba(59, 130, 246, 0.18);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 45px rgba(59, 130, 246, 0.2);
       position: relative;
       overflow: hidden;
+    }
+
+    body.light #mainOverlay .modal {
+      background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
     }
 
     #mainOverlay .modal::before {
@@ -354,10 +351,52 @@
       background: linear-gradient(90deg, var(--input), var(--proses), var(--output), var(--simpan));
     }
 
+    .cover-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      height: 54px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .instansi-embed {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .instansi-logo-img {
+      height: 115px;
+      width: auto;
+      object-fit: contain;
+      transform: scale(1.25);
+      transform-origin: left center;
+    }
+
+    body.light .instansi-logo-img {
+      filter: invert(1);
+    }
+
+    .hero-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 92px;
+      height: 92px;
+      margin: 2px auto 12px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.28), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.25), inset 0 0 18px rgba(255, 255, 255, 0.08);
+    }
+
     .hero-emblem {
-      font-size: 3.2rem;
+      font-size: 3.3rem;
       line-height: 1;
-      margin: 4px 0 8px;
       display: inline-block;
       filter: drop-shadow(0 8px 16px rgba(59, 130, 246, 0.45));
       animation: floatHero 2.8s ease-in-out infinite;
@@ -365,45 +404,13 @@
 
     @keyframes floatHero {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
 
-    .cat-preview {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 14px 0 12px;
-    }
-
-    .cat-pill {
-      background: var(--chip-bg);
-      border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-      border-bottom: 3px solid var(--c);
-      border-radius: 10px;
-      padding: 6px 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .level-card-box {
-      background: var(--chip-bg);
-      border: 1px solid var(--border-glass);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    .level-card-box .lvl-tag {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .cover-title-gradient {
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .big {
@@ -416,10 +423,192 @@
     }
 
     .stars { font-size: 2rem; letter-spacing: 5px; }
-    .detail { color: var(--muted); margin: 12px 0 20px; line-height: 1.6; font-size: 0.94rem; }
+    .detail { color: var(--muted); margin: 10px 0 22px; line-height: 1.65; font-size: 0.95rem; }
     .detail b { color: var(--text); }
     .big:empty, .stars:empty { display: none; }
-    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .cover-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cover-cta-group .btn-main {
+      width: 100%;
+      max-width: 370px;
+      font-size: 1.04rem;
+      padding: 14px 24px;
+    }
+
+    .cover-sub-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+      max-width: 370px;
+      flex-wrap: wrap;
+    }
+
+    .cover-sub-actions .btn-sec {
+      flex: 1 1 100px;
+      padding: 11px 10px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Modal Cara Bermain */
+    #howtoOverlay { z-index: 2200; }
+
+    .howto-modal {
+      max-width: 520px;
+      text-align: left;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .howto-modal::before {
+      content: "";
+      display: block;
+      height: 5px;
+      margin: -26px -24px 18px;
+      border-radius: 26px 26px 0 0;
+      background: linear-gradient(90deg, #10b981, #3b82f6, #a855f7, #f97316);
+    }
+
+    .howto-header { text-align: center; margin-bottom: 14px; }
+
+    .howto-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .howto-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-body > b {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .step-body p b {
+      display: inline;
+      color: var(--text);
+    }
+
+    /* Modal Tim Penerbit / Kelompok 5 */
+    #teamOverlay { z-index: 2200; }
+
+    .team-modal {
+      max-width: 440px;
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-modal::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
+    }
+
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0 20px;
+      text-align: left;
+    }
+
+    .team-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border-glass);
+      border-left: 4px solid var(--accent, #8b5cf6);
+      border-radius: 14px;
+      padding: 11px 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .team-card:hover {
+      transform: translateX(4px);
+    }
+
+    .team-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #ffffff;
+      background: var(--accent, #8b5cf6);
+      flex-shrink: 0;
+    }
+
+    .team-info b {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .team-info span {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
 
     .materi-header { text-align: center; margin-bottom: 14px; }
     .badge-mapel {
@@ -516,7 +705,7 @@
     @media (max-width: 640px) {
       body { padding: 10px 10px 130px; }
       header { padding: 12px; border-radius: 16px; justify-content: center; text-align: center; }
-     .brand-title { font-size: 1.2rem; margin-right: 0; width: 100%; justify-content: center; flex-wrap: wrap; }
+      .brand-title { font-size: 1.2rem; margin-right: 0; width: 100%; justify-content: center; flex-wrap: wrap; }
       .stats { justify-content: center; gap: 5px; }
       .chip { padding: 5px 9px; font-size: 0.76rem; }
       button { padding: 6px 10px; font-size: 0.78rem; }
@@ -535,11 +724,11 @@
   <canvas id="confettiCanvas"></canvas>
 
   <div class="wrap">
-   <header>
+    <header>
       <h1 class="brand-title">
         <span>🖥️</span>
         <span class="brand-text">Hardware Arena</span>
-        <span class="brand-tag">KELOMPOK 5</span>
+        <span class="brand-tag" id="headerTeamBtn" title="Lihat Anggota Kelompok 5">KELOMPOK 5</span>
       </h1>
       <div class="stats">
         <span class="chip" id="lvlChip">🎮 Level 1/3</span>
@@ -548,6 +737,7 @@
         <span class="chip combo-chip" id="comboChip" style="display:none;">🔥 2x Combo!</span>
         <span class="chip" id="countChip">✅ 0/8</span>
         <span class="chip" id="timeChip">⏱️ 0 dtk</span>
+        <button id="btnHowto">❓ Cara Bermain</button>
         <button id="btnMateri">📖 Materi</button>
         <button id="btnTheme">☀️</button>
         <button id="btnSound">🔊 Suara: ON</button>
@@ -589,31 +779,120 @@
     <span id="infoDesc">Penjelasan perangkat</span>
   </div>
 
-<!-- Modal Mulai & Evaluasi Level -->
+  <!-- Modal Mulai & Evaluasi Level -->
   <div class="overlay show" id="mainOverlay">
     <div class="modal">
-      <div class="hero-emblem" id="modalEmblem">🖥️</div><br>
+      <div class="cover-top-bar">
+        <div class="instansi-embed" aria-label="FKIP UNILA - Pendidikan Teknologi Informasi">
+          <img src="logo-putih.png" alt="Logo FKIP UNILA - Pendidikan Teknologi Informasi" class="instansi-logo-img">
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-emblem" id="modalEmblem">🖥️</div>
+      </div><br>
+
       <span class="badge-mapel">SMK Kelas X • Dasar-Dasar TJKT (Fase E)</span>
-      <h2 id="modalTitle">Hardware Arena</h2>
+      <h2 id="modalTitle" class="cover-title-gradient">Hardware Arena</h2>
       <div class="big" id="modalBig"></div>
       <div class="stars" id="modalStars"></div>
+
       <div class="detail" id="modalDetail">
         Uji pemahamanmu mengenai <b>Arsitektur Perangkat Keras Komputer (Hardware)</b> dalam <b>3 level</b> tantangan interaktif!
-        <div class="cat-preview">
-          <div class="cat-pill" style="--c:var(--input)">📥 Input</div>
-          <div class="cat-pill" style="--c:var(--proses)">⚙️ Proses</div>
-          <div class="cat-pill" style="--c:var(--output)">📤 Output</div>
-          <div class="cat-pill" style="--c:var(--simpan)">💾 Penyimpanan</div>
-        </div>
-        <div class="level-card-box">
-          <span class="lvl-tag">🎯 Level 1 - Pemula</span><br>
-          <span>8 kartu hardware dasar • ❤️ 5 nyawa • ⏱️ Tanpa batas waktu</span>
-        </div>
       </div>
-      <div class="modal-actions">
-        <button class="btn-sec" id="modalMateriBtn">📖 Pelajari Materi</button>
+
+      <div class="cover-cta-group">
         <button class="btn-main" id="modalActionBtn">▶ Mulai Main</button>
+        <div class="cover-sub-actions">
+          <button class="btn-sec" id="modalHowtoBtn">❓ Cara Bermain</button>
+          <button class="btn-sec" id="modalMateriBtn">📖 Materi</button>
+          <button class="btn-sec" id="modalTeamBtn">👥 Kelompok 5</button>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Cara Bermain -->
+  <div class="overlay" id="howtoOverlay">
+    <div class="modal howto-modal">
+      <div class="howto-header">
+        <span class="badge-mapel">🎮 Panduan Permainan • Hardware Arena</span>
+        <h2>Cara Bermain</h2>
+        <p class="materi-sub">Ikuti langkah dan aturan berikut untuk menyelesaikan semua level.</p>
+      </div>
+
+      <div class="howto-steps">
+        <div class="howto-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <b>Geser (Drag & Drop) Kartu Perangkat</b>
+            <p>Tarik kartu hardware dari area atas lalu lepaskan ke kotak kategori yang sesuai: <b>Input</b>, <b>Proses</b>, <b>Output</b>, atau <b>Penyimpanan</b> (bisa menggunakan mouse maupun sentuhan layar HP).</p>
+          </div>
+        </div>
+
+        <div class="howto-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <b>Skor, Kombo & Penjelasan Fungsi</b>
+            <p>Setiap jawaban tepat menambah <b>+10 poin</b> dan menampilkan penjelasan fungsi hardware di bagian bawah. Menjawab beruntun mengaktifkan <b>Combo</b> dengan poin bonus tambahan.</p>
+          </div>
+        </div>
+
+        <div class="howto-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <b>Nyawa, Waktu & 3 Level Tantangan</b>
+            <p>Jawaban kurang tepat mengurangi <b>1 nyawa (❤️)</b> dan <b>5 poin</b> (kombo reset). Selesaikan <b>Level 1</b> (8 kartu, 5 nyawa, tanpa batas waktu), <b>Level 2</b> (10 kartu, 4 nyawa, 90 detik), hingga <b>Level 3</b> (12 kartu, 3 nyawa, 75 detik).</p>
+          </div>
+        </div>
+
+        <div class="howto-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <b>Gunakan Modul Materi Jika Kesulitan</b>
+            <p>Klik tombol <b>📖 Materi</b> kapan saja untuk mempelajari siklus IPOS, spesifikasi RAM vs penyimpanan, jenis port, dan contoh perangkat sebelum mencoba lagi.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-main" id="closeHowtoBtn" style="width: 100%;">Mengerti, Tutup</button>
+    </div>
+  </div>
+
+  <!-- Modal Tim Penerbit / Kelompok 5 -->
+  <div class="overlay" id="teamOverlay">
+    <div class="modal team-modal">
+      <span class="badge-mapel">🎓 Tim Pengembang • Pendidikan Teknologi Informasi</span>
+      <h2>Kelompok 5</h2>
+      <p class="materi-sub">FKIP Universitas Lampung</p>
+
+      <div class="team-list">
+        <div class="team-card" style="--accent: #3b82f6;">
+          <div class="team-avatar">FR</div>
+          <div class="team-info">
+            <b>Fenita Rahma</b>
+            <span>NPM: 2513025025</span>
+          </div>
+        </div>
+
+        <div class="team-card" style="--accent: #a855f7;">
+          <div class="team-avatar">SA</div>
+          <div class="team-info">
+            <b>Sahir Alfa Rizqi</b>
+            <span>NPM: 2513025049</span>
+          </div>
+        </div>
+
+        <div class="team-card" style="--accent: #10b981;">
+          <div class="team-avatar">MF</div>
+          <div class="team-info">
+            <b>M AL Farisi</b>
+            <span>NPM: 2513025063</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-main" id="closeTeamBtn" style="width: 100%;">Tutup</button>
     </div>
   </div>
 
@@ -698,7 +977,7 @@
         <div class="materi-grid">
           <div class="materi-item" style="--c:var(--input)">
             <b>🔌 USB Type-A / Type-C</b>
-           <p>Jalur standar untuk perangkat input (Keyboard, Mouse, Scanner), output (Printer), dan penyimpanan eksternal (Flashdisk, HDD).</p>
+            <p>Jalur standar untuk perangkat input (Keyboard, Mouse, Scanner), output (Printer), dan penyimpanan eksternal (Flashdisk, HDD).</p>
           </div>
           <div class="materi-item" style="--c:var(--output)">
             <b>🖥️ HDMI, DisplayPort, VGA & Audio Jack</b>
@@ -811,7 +1090,11 @@
     const modalStars = document.getElementById("modalStars");
     const modalDetail = document.getElementById("modalDetail");
     const modalActionBtn = document.getElementById("modalActionBtn");
+    const modalHowtoBtn = document.getElementById("modalHowtoBtn");
     const modalMateriBtn = document.getElementById("modalMateriBtn");
+    const modalTeamBtn = document.getElementById("modalTeamBtn");
+    const howtoOverlay = document.getElementById("howtoOverlay");
+    const teamOverlay = document.getElementById("teamOverlay");
     const materiOverlay = document.getElementById("materiOverlay");
 
     function playTone(type) {
@@ -827,7 +1110,7 @@
         gain.connect(ctx.destination);
         const now = ctx.currentTime;
         if (type === "ok") {
-         osc.type = "sine";
+          osc.type = "sine";
           osc.frequency.setValueAtTime(523.25, now);
           osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
           gain.gain.setValueAtTime(0.18, now);
@@ -1111,9 +1394,23 @@
       btnTheme.textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
     });
 
+    document.getElementById("btnHowto").addEventListener("click", () => howtoOverlay.classList.add("show"));
+    modalHowtoBtn.addEventListener("click", () => howtoOverlay.classList.add("show"));
+    document.getElementById("closeHowtoBtn").addEventListener("click", () => howtoOverlay.classList.remove("show"));
+    howtoOverlay.addEventListener("click", e => {
+      if (e.target === howtoOverlay) howtoOverlay.classList.remove("show");
+    });
+
     document.getElementById("btnMateri").addEventListener("click", () => materiOverlay.classList.add("show"));
     modalMateriBtn.addEventListener("click", () => materiOverlay.classList.add("show"));
     document.getElementById("closeMateriBtn").addEventListener("click", () => materiOverlay.classList.remove("show"));
+
+    modalTeamBtn.addEventListener("click", () => teamOverlay.classList.add("show"));
+    document.getElementById("headerTeamBtn").addEventListener("click", () => teamOverlay.classList.add("show"));
+    document.getElementById("closeTeamBtn").addEventListener("click", () => teamOverlay.classList.remove("show"));
+    teamOverlay.addEventListener("click", e => {
+      if (e.target === teamOverlay) teamOverlay.classList.remove("show");
+    });
 
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabContents = document.querySelectorAll(".tab-content");
